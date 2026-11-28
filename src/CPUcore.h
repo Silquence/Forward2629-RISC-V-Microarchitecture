@@ -48,7 +48,7 @@ public:
         :core_id(core_id),
         program_counter(0,end_point),
         probes(probes),
-        branch_predictor(0,probes.total_branch_predictions)
+        branch_predictor(1,probes.total_branch_predictions)
     {
         this->enable_signal.FetchEnable = 1;
         this->enable_signal.DecodeEnable = 1;

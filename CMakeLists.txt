@@ -5,7 +5,7 @@ project(RISCV_CPU)
 set(CMAKE_CXX_STANDARD 20)
 
 add_executable(RISCV_CPU
-        test.cpp
+        ForwardSim.cpp
         CPU/CPU.cpp
         src/ForwardingUnit.h
         src/StallUnit.h
