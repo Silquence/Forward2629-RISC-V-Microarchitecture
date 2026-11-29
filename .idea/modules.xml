@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/Multicore-RISC-V-CPU-Architecture-Simulator.iml" filepath="$PROJECT_DIR$/.idea/Multicore-RISC-V-CPU-Architecture-Simulator.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/RISC-V-CPU-Simulator.iml" filepath="$PROJECT_DIR$/.idea/RISC-V-CPU-Simulator.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/RISCV_CPU.iml" filepath="$PROJECT_DIR$/.idea/RISCV_CPU.iml" />
     </modules>
   </component>
