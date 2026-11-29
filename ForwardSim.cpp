@@ -8,6 +8,7 @@
 #include <vector>
 #include"src/Probe.h"
 
+
 using namespace std;
 void dumpSelectedReg(CPUcore core, int reg1_index, int reg2_index, int reg3_index) {
     cout<<"Reg "<<reg1_index<<" :"<<core.registerFile.read(reg1_index)<<endl;
@@ -123,9 +124,9 @@ int RunCommands(CPUcore &core, L2Cache& l2cache, RAM &ram, int num_commands, int
 }
 
 int main() {
-    //preflight check
+    //preflight checkl
     if (preflight_check() == true) {
-        cout<<"Hit P to proceed simulation"<<endl;
+        cout<<"Press any key to proceed"<<endl;
         int a = 0;
         cin>>a;
     }
