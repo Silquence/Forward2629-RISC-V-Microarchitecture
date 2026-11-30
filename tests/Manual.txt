@@ -1,0 +1,9 @@
+How to execute machine codes:
+1. Put machine codes into the commands list in RunCommands in ForwarsSim.cpp
+2. In the component initialization section below, enter the endpoint of the memory address of the machine codes
+3. In the 'Execution' part below, enter the number of instructions (machine codes）
+4. Compile and execute ForwardSim.cpp
+
+Notice:
+Spike sets a1 to the device tree address at startup, while Forward 2629 sets it to zero.
+None of the tests rely on reg a1's initial value, so results are unaffected.

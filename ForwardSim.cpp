@@ -92,15 +92,14 @@ bool preflight_check() { // This checks basic functions of the CPU before actual
 
 int RunCommands(CPUcore &core, L2Cache& l2cache, RAM &ram, int num_commands, int& total_cycles) {
     uint32_t commands[] = {
-        0b00000000010000000000000011101111, // jal  x1, +4         x1 = PC + 4，继续执行下一条
-        0b00000010100100000000001100010011, // addi x6, x0, 41
-        0b00000000011100000000001110010011, // addi x7, x0, 7
-        0b00001110011000001010111000100011, // sw   x6, 252(x1)    Forward: 向 0x100 写入 41
-        0b00010000011100001010000000100011, // sw   x7, 256(x1)    Forward: 向 0x104 写入 7
-        0b00001111110000001010000100000011, // lw   x2, 252(x1)    x2 = 41
-        0b00000000000100010000000110010011, // addi x3, x2, 1      rs1 使用刚加载的 x2，预期 x3 = 42
-        0b00010000000000001010001000000011, // lw   x4, 256(x1)    x4 = 7
-        0b01000000010000000000001010110011, // sub  x5, x0, x4     rs2 使用刚加载的 x4，预期 x5 = -7
+        0b00000000010100000000000010010011, // 0x00  addi x1, x0, 5   -> x1 = 5
+    0b00000000001000001000000010010011, // 0x04  addi x1, x1, 2   -> x1 = 7
+    0b00000000000100001000000100110011, // 0x08  add  x2, x1, x1  -> x2 = 14
+    0b01000000000100010000000110110011, // 0x0C  sub  x3, x2, x1  -> x3 = 7
+    0b00000000001100010000001000110011, // 0x10  add  x4, x2, x3  -> x4 = 21
+    0b00000000001100100100001010110011, // 0x14  xor  x5, x4, x3  -> x5 = 18
+    0b00000000000100101001001100010011, // 0x18  slli x6, x5, 1   -> x6 = 36
+    0b00000000010100110000001110110011, // 0x1C  add  x7, x6, x5  -> x7 = 54
     };
 
     ram.loadCommands(commands, num_commands);
@@ -139,11 +138,11 @@ int main() {
     Probe probes = Probe();
     RAM ram = RAM();
     L2Cache l2cache = L2Cache(ram);
-    CPUcore core0 = CPUcore(1,35,probes);
+    CPUcore core0 = CPUcore(1,31,probes);
 
 
     //Execution
-    RunCommands(core0,l2cache,ram,9,probes.total_cycles);
+    RunCommands(core0,l2cache,ram,8,probes.total_cycles);
 
     //Show statistics
     cout<<endl;
