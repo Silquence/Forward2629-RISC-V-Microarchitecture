@@ -129,6 +129,7 @@ int main() {
         cout<<"Press any key to proceed"<<endl;
         int a = 0;
         cin>>a;
+        cout<<endl<<"SIMULATION STARTS HERE"<<endl;
     }
     else {
         return 0;
