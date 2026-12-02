@@ -521,3 +521,9 @@ public:
 
 #endif //RISC_V_CPU_SIMULATOR_CPUCORE_H
 
+
+// Silquence
+// Forward 2629     Microarchitecture
+// ──────────────────────────────────
+// EXP
+// Designed and engineered by Zhou, E
