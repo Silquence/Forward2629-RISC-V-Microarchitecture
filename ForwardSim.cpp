@@ -93,13 +93,13 @@ bool preflight_check() { // This checks basic functions of the CPU before actual
 int RunCommands(CPUcore &core, L2Cache& l2cache, RAM &ram, int num_commands, int& total_cycles) {
     uint32_t commands[] = {
         0b00000000010100000000000010010011, // 0x00  addi x1, x0, 5   -> x1 = 5
-    0b00000000001000001000000010010011, // 0x04  addi x1, x1, 2   -> x1 = 7
-    0b00000000000100001000000100110011, // 0x08  add  x2, x1, x1  -> x2 = 14
-    0b01000000000100010000000110110011, // 0x0C  sub  x3, x2, x1  -> x3 = 7
-    0b00000000001100010000001000110011, // 0x10  add  x4, x2, x3  -> x4 = 21
-    0b00000000001100100100001010110011, // 0x14  xor  x5, x4, x3  -> x5 = 18
-    0b00000000000100101001001100010011, // 0x18  slli x6, x5, 1   -> x6 = 36
-    0b00000000010100110000001110110011, // 0x1C  add  x7, x6, x5  -> x7 = 54
+        0b00000000001000001000000010010011, // 0x04  addi x1, x1, 2   -> x1 = 7
+        0b00000000000100001000000100110011, // 0x08  add  x2, x1, x1  -> x2 = 14
+        0b01000000000100010000000110110011, // 0x0C  sub  x3, x2, x1  -> x3 = 7
+        0b00000000001100010000001000110011, // 0x10  add  x4, x2, x3  -> x4 = 21
+        0b00000000001100100100001010110011, // 0x14  xor  x5, x4, x3  -> x5 = 18
+        0b00000000000100101001001100010011, // 0x18  slli x6, x5, 1   -> x6 = 36
+        0b00000000010100110000001110110011, // 0x1C  add  x7, x6, x5  -> x7 = 54
     };
 
     ram.loadCommands(commands, num_commands);
@@ -123,7 +123,8 @@ int RunCommands(CPUcore &core, L2Cache& l2cache, RAM &ram, int num_commands, int
 }
 
 int main() {
-    //preflight checkl
+
+    //preflight check
     if (preflight_check() == true) {
         cout<<"Press any key to proceed"<<endl;
         int a = 0;
@@ -161,10 +162,6 @@ int main() {
     else {cout<<"Cache Mode: Direct mapping"<<endl;}
     cout<<"Stall Count: "<<probes.stall_count<<endl;
 
-    //code below are for debug purposes only
-    // cout << unsigned(ram.readCell(4096))  << endl; // 0
-    // cout << unsigned(ram.readCell(20480)) << endl; // 99
-    // cout << unsigned(ram.readCell(36864)) << endl; // 0
     probes.calculate_BPA(1);
     probes.calculate_executed_BPA();
     probes.calculate_IPC();
