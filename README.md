@@ -1,39 +1,39 @@
-# FORWARD RISC-V Microarchitecture
-This is a C++ based multicore RISC-V CPU simulation
+![Forward 2629 Technical Report — page 1 of 20](docs/forward-2629-report/page-01.png)
 
-1st stage implementation: basic structure 
-1.32 registers  
-2.RAM  
-3.CPU cores  
+![Forward 2629 Technical Report — page 2 of 20](docs/forward-2629-report/page-02.png)
 
-2nd stage implementation: single cycle  
-1.fetch+decode+execute+memory+write back
+![Forward 2629 Technical Report — page 3 of 20](docs/forward-2629-report/page-03.png)
 
-3rd stage implementation: 5 stage pipeline 
-1.IF-IF/ID-ID-ID/EX-EX/MEM-MEM/WB-WB 
-2.pipline register  
+![Forward 2629 Technical Report — page 4 of 20](docs/forward-2629-report/page-04.png)
 
-4rd stage implementation: Hazard Process  
-1.forwarding Unit  
-2.Stall Unit  
+![Forward 2629 Technical Report — page 5 of 20](docs/forward-2629-report/page-05.png)
 
-5st stage implementation: Cache simulation
-1.direct mapped 
-2.set associative  
-3.cache statistics
+![Forward 2629 Technical Report — page 6 of 20](docs/forward-2629-report/page-06.png)
 
-6st stage implementation: Branch Prediction 
-1.2-bit saturating counter  
+![Forward 2629 Technical Report — page 7 of 20](docs/forward-2629-report/page-07.png)
 
-7st stage: benchmark:  **-> current stage**  
-1. data collection
-2. tech report **-> current stage**  
+![Forward 2629 Technical Report — page 8 of 20](docs/forward-2629-report/page-08.png)
 
+![Forward 2629 Technical Report — page 9 of 20](docs/forward-2629-report/page-09.png)
 
-8st stage: FPGA implementation:
+![Forward 2629 Technical Report — page 10 of 20](docs/forward-2629-report/page-10.png)
 
-**NOTICE**  
-A double pipeline register structure is implemented in this CPU due to the potential uncertainty   
-that might be introduced if multiprocess is used to simulate the simultaneous behavior of the 5 stages  
-in the pipeline.
+![Forward 2629 Technical Report — page 11 of 20](docs/forward-2629-report/page-11.png)
 
+![Forward 2629 Technical Report — page 12 of 20](docs/forward-2629-report/page-12.png)
+
+![Forward 2629 Technical Report — page 13 of 20](docs/forward-2629-report/page-13.png)
+
+![Forward 2629 Technical Report — page 14 of 20](docs/forward-2629-report/page-14.png)
+
+![Forward 2629 Technical Report — page 15 of 20](docs/forward-2629-report/page-15.png)
+
+![Forward 2629 Technical Report — page 16 of 20](docs/forward-2629-report/page-16.png)
+
+![Forward 2629 Technical Report — page 17 of 20](docs/forward-2629-report/page-17.png)
+
+![Forward 2629 Technical Report — page 18 of 20](docs/forward-2629-report/page-18.png)
+
+![Forward 2629 Technical Report — page 19 of 20](docs/forward-2629-report/page-19.png)
+
+![Forward 2629 Technical Report — page 20 of 20](docs/forward-2629-report/page-20.png)
